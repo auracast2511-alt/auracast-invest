@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AuraCast — Инвестиционный обзор проекта</title>
+
+<style>
+    :root {
+        --bg: #050505;
+        --text-main: #f5f5f5;
+        --text-soft: #b0b0b0;
+        --accent: #00c0ff;
+        --border: rgba(255,255,255,0.12);
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--text-main);
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+        line-height: 1.6;
+    }
+
+    /* Базовая структура секций */
+    .section {
+        padding: 72px 7%;
+        border-bottom: 1px solid var(--border);
+    }
+
+    h1, h2, h3, h4 {
+        margin: 0 0 20px;
+        font-weight: 600;
+        letter-spacing: -0.3px;
+    }
+
+    h1 {
+        font-size: 42px;
+    }
+
+    h2 {
+        font-size: 30px;
+    }
+
+    h3 {
+        font-size: 22px;
+        margin-top: 18px;
+    }
+
+    h4 {
+        font-size: 18px;
+        margin-top: 14px;
+    }
+
+    p {
+        margin: 0 0 12px;
+        font-size: 14px;
+        color: var(--text-soft);
+    }
+
+    ul {
+        margin: 0 0 16px 18px;
+        padding: 0;
+        font-size: 14px;
+        color: var(--text-soft);
+    }
+
+    li {
+        margin-bottom: 4px;
+    }
+
+    .section-title {
+        margin-bottom: 24px;
+    }
+
+    .narrow {
+        max-width: 900px;
+    }
+
+    /* Двухколоночные блоки (текст слева, карточки справа) */
+    .two-col {
+        display: flex;
+        gap: 40px;
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .two-col-main {
+        flex: 1 1 340px;
+        min-width: 280px;
+    }
+
+    .two-col-side {
+        flex: 0 0 320px;
+        min-width: 260px;
+    }
+
+    /* Колонка карточек справа */
+    .cards-col {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    /* Карточки главы / акцентные блоки */
+    .info-card {
+        position: relative;
+        border-radius: 18px;
+        padding: 18px 18px 16px;
+        background:
+            radial-gradient(circle at 0% 0%, rgba(0,192,255,0.18), transparent 55%),
+            radial-gradient(circle at 100% 100%, rgba(0,0,0,0.9), #040404);
+        border: 1px solid rgba(255,255,255,0.10);
+        box-shadow:
+            0 18px 40px rgba(0,0,0,0.9),
+            0 0 0 1px rgba(0,0,0,0.8);
+        overflow: hidden;
+    }
+
+    .info-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(255,255,255,0.08), transparent 40%, transparent 100%);
+        mix-blend-mode: soft-light;
+        opacity: 0.7;
+        pointer-events: none;
+    }
+
+    .info-card-tag {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: rgba(245,245,245,0.68);
+        margin-bottom: 6px;
+    }
+
+    .info-card-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--text-main);
+        margin-bottom: 8px;
+    }
+
+    .info-card-metric {
+        font-size: 13px;
+        color: var(--accent);
+        margin-bottom: 6px;
+    }
+
+    .info-card-text {
+        font-size: 13px;
+        color: var(--text-soft);
+        margin: 0 0 4px;
+    }
+
+    .info-card-list {
+        margin: 8px 0 0 16px;
+        padding: 0;
+        font-size: 13px;
+        color: var(--text-soft);
+    }
+
+    .info-card-list li {
+        margin-bottom: 4px;
+    }
+
+    /* Маркированные “блоки” внутри текста (для акцентов) */
+    .bullet-block {
+        margin-bottom: 18px;
+    }
+
+    .bullet-title {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--text-main);
+        margin-bottom: 4px;
+    }
+
+    /* Блоки инвестиционных уровней */
+    .investment-level {
+        margin-bottom: 28px;
+    }
+
+    .investment-name {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--accent);
+        margin-bottom: 6px;
+    }
+
+    .investment-note {
+        font-size: 13px;
+        color: var(--text-soft);
+        margin-bottom: 6px;
+    }
+
+    /* Блок контактов */
+    .contact-list {
+        margin-top: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        max-width: 420px;
+    }
+
+    .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 15px;
+        color: var(--text-main);
+        text-decoration: none;
+        opacity: 0.9;
+        transition: 0.2s ease;
+    }
+
+    .contact-item svg {
+        width: 26px;
+        height: 26px;
+        opacity: 0.75;
+        fill: var(--text-main);
+        background: rgba(255,255,255,0.04);
+        border-radius: 999px;
+        padding: 4px;
+    }
+
+    .contact-item span {
+        border-bottom: 1px dashed rgba(255,255,255,0.25);
+        padding-bottom: 1px;
+    }
+
+    .contact-item:hover {
+        opacity: 1;
+    }
+    .contact-item:hover span {
+        border-bottom-color: var(--accent);
+    }
+
+    /* Блок “основной сайт” */
+    .link-card {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 18px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        text-decoration: none;
+        color: var(--text-main);
+        font-size: 14px;
+        margin-top: 10px;
+    }
+
+    .link-card svg {
+        width: 22px;
+        height: 22px;
+        fill: var(--accent);
+    }
+
+    .link-card-label {
+        font-weight: 500;
+    }
+
+    .link-card-sub {
+        font-size: 12px;
+        color: var(--text-soft);
+    }
+
+    /* HERO */
+    .hero {
+        padding-top: 72px;
+        padding-bottom: 60px;
+        text-align: left;
+    }
+
+    .hero-subtitle {
+        font-size: 16px;
+        color: var(--text-soft);
+        max-width: 720px;
+        margin-bottom: 10px;
+    }
+
+    .hero-highlight {
+        font-size: 18px;
+        color: var(--accent);
+        margin-bottom: 20px;
+    }
+
+    /* “подвал” */
+    .footer {
+        text-align: center;
+        padding: 32px 0 40px;
+        font-size: 12px;
+        color: var(--text-soft);
+        border-top: 1px solid var(--border);
+        margin-top: 24px;
+    }
+
+    @media (max-width: 768px) {
+        h1 {
+            font-size: 32px;
+        }
+        h2 {
+            font-size: 24px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- HERO / ОБЩЕЕ ПОЗИЦИОНИРОВАНИЕ -->
+<section class="section hero">
+    <h1 class="section-title">AuraCast — инвестиционный обзор</h1>
+    <p class="hero-subtitle">
+        AuraCast — это новая профессиональная стримерская платформа с AI-ядром, которая объединяет управление эфиром,
+        интеграции с OBS, автопостинг, монетизацию и аналитику в одном приложении.
+    </p>
+    <p class="hero-highlight">
+        Проект создаётся одним разработчиком. Инвестиции нужны, чтобы сконцентрировать время и ресурсы только на AuraCast
+        и ускорить выход на рынок.
+    </p>
+    <p class="narrow">
+        Эта страница — концентрированное описание проекта для инвесторов: траектория развития, рынок, уникальность,
+        инвестиционные уровни, базовая финансовая модель и роль основателя.
+    </p>
+</section>
+
+<!-- 1. ОПИСАНИЕ ТРАЕКТОРИИ / ВИДЕНИЕ -->
+<section class="section">
+    <h2 class="section-title">1. Траектория AuraCast</h2>
+
+    <div class="two-col">
+        <div class="two-col-main narrow">
+            <p>
+                AuraCast задуман как “центр управления эфиром” для стримера, который заменяет связку из 5–7 отдельных сервисов.
+                Вместо OBS + Streamlabs + донатные платформы + автопостинг + сторонние AI-боты — стример работает в одном окне.
+            </p>
+            <p>
+                Траектория проекта выглядит так:
+            </p>
+            <div class="bullet-block">
+                <div class="bullet-title">Этап 1 — Технический фундамент и интерфейс</div>
+                <p>
+                    Проработана структура приложения, модульность, теминг, базовый UI/UX, архитектура модулей Stream, Monetization,
+                    Autoposting, Settings, AI-Center. Создан основной лендинг с демонстрацией интерфейса.
+                </p>
+            </div>
+            <div class="bullet-block">
+                <div class="bullet-title">Этап 2 — MVP под управлением одного разработчика</div>
+                <p>
+                    Цель pre-seed инвестиций — дать основателю возможность 3–4 месяца полноценно заниматься только AuraCast:
+                    завершить ключевые модули, довести интеграции до стабильного уровня, подготовить рабочий MVP
+                    и закрытую альфу для первых стримеров.
+                </p>
+            </div>
+            <div class="bullet-block">
+                <div class="bullet-title">Этап 3 — Команда и ускоренное развитие</div>
+                <p>
+                    При стратегической инвестиции формируется небольшая команда (backend, интеграции, AI, маркетинг),
+                    задача которой — быстро вывести AuraCast на рынок, подключить первых активных стримеров,
+                    запустить Creator-программу и платную подписку.
+                </p>
+            </div>
+            <div class="bullet-block">
+                <div class="bullet-title">Этап 4 — Масштабирование и экосистема</div>
+                <p>
+                    После выхода на стабильную подписочную модель возможны дополнительные продукты вокруг AuraCast:
+                    облачный “режиссёрский пульт”, расширенные AI-модули, интеграции с рекламными сетями, партнёрские решения
+                    с донатными платформами и стрим-сервисами.
+                </p>
+            </div>
+        </div>
+
+        <div class="two-col-side cards-col">
+            <div class="info-card">
+                <div class="info-card-tag">Глава 1</div>
+                <div class="info-card-title">Траектория проекта</div>
+                <p class="info-card-text">
+                    Ось развития: от рабочего MVP под одного разработчика — к продукту с командой и подписочной моделью.
+                </p>
+                <ul class="info-card-list">
+                    <li>MVP на базе OBS-интеграций;</li>
+                    <li>закрытая альфа для стримеров;</li>
+                    <li>масштабирование и дополнительные продукты.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. РЫНОК И ПОТЕНЦИАЛ -->
+<section class="section">
+    <h2 class="section-title">2. Рынок стриминга и потенциал роста</h2>
+
+    <div class="two-col">
+        <div class="two-col-main">
+            <p>
+                Рынок live-стриминга и видеостриминга растёт двузначными темпами. По оценкам аналитиков, глобальный рынок
+                live-стриминга в 2024 году достиг порядка 88–100 млрд долларов и может вырасти до 600+ млрд долларов к 2033 году
+                за счёт роста игр, развлечений, спортивных трансляций и creator-экономики.
+            </p>
+            <p>
+                Отдельный сегмент гейминга и стримерских платформ (Twitch, YouTube Live, Kick и др.) измеряется уже
+                десятками миллиардов долларов, при этом количество стримеров и объёмы донатов продолжают расти.
+            </p>
+            <p>
+                При этом инфраструктура софта для стримеров по-прежнему фрагментирована:
+                OBS, отдельные панели для донатов, отдельные панели для автопостинга, сторонние AI-боты — это сложный
+                конструктор, который требует технической подготовки и времени.
+            </p>
+            <p>
+                AuraCast закрывает этот разрыв: создаётся единая платформа, которая сочетает управление эфиром,
+                AI-ассистента, монетизацию и автопостинг из одной точки.
+                Достаточно нескольких сотен или тысяч активных PRO-пользователей, чтобы проект вышел на серьёзный
+                ежемесячный оборот.
+            </p>
+        </div>
+
+        <div class="two-col-side cards-col">
+            <div class="info-card">
+                <div class="info-card-tag">Глава 2</div>
+                <div class="info-card-title">Рынок и ниша</div>
+                <p class="info-card-metric">
+                    88–100 млрд $ → 600+ млрд $: рост live-стриминга к 2033 году.
+                </p>
+                <p class="info-card-text">
+                    AuraCast занимает нишу “единый центр управления эфиром и доходом стримера” вместо набора разрозненных сервисов.
+                </p>
+                <ul class="info-card-list">
+                    <li>Игровой и creator-рынок продолжает расти;</li>
+                    <li>софт для стримеров остаётся фрагментированным;</li>
+                    <li>интегрированная платформа закрывает явный разрыв.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. СТРАТЕГИЧЕСКИЕ ПРЕИМУЩЕСТВА -->
+<section class="section">
+    <h2 class="section-title">3. Стратегические преимущества AuraCast</h2>
+
+    <div class="two-col">
+        <div class="two-col-main narrow">
+            <div class="bullet-block">
+                <div class="bullet-title">Единая экосистема вместо набора разрозненных сервисов</div>
+                <p>
+                    AuraCast — это “одна точка входа” для стримера: управление эфиром, сцены, источники, донаты,
+                    автопостинг, аналитика и AI-центр в одном интерфейсе.
+                </p>
+            </div>
+            <div class="bullet-block">
+                <div class="bullet-title">AI — не надстройка, а ядро продукта</div>
+                <p>
+                    AI-центр рассматривается как обязательный элемент: генерация описаний стримов и постов,
+                    подсказки по структуре эфира, предложения по таймингу, помощь с автопостингом и взаимодействием с аудиторией.
+                </p>
+            </div>
+            <div class="bullet-block">
+                <div class="bullet-title">Глубокая OBS-интеграция</div>
+                <p>
+                    Вместо попытки “заменить OBS” AuraCast интегрируется с ним через WebSocket: сцены, источники,
+                    управление эфиром и переходами остаются в привычном OBS, но управляются из более удобной оболочки.
+                </p>
+            </div>
+            <div class="bullet-block">
+                <div class="bullet-title">Фокус на доходе стримера</div>
+                <p>
+                    Модуль монетизации и аналитики заточен под конкретную задачу — помогать стримеру зарабатывать:
+                    видеть источники дохода, цели (donation goals), конверсию аудитории и реакцию на активность.
+                </p>
+            </div>
+            <div class="bullet-block">
+                <div class="bullet-title">Автопостинг и social-присутствие</div>
+                <p>
+                    Автопостинг в Telegram, VK, Discord, X и TikTok (поддержка в разработке) позволяет автоматически
+                    уведомлять аудиторию о предстоящих и текущих эфирах, а также публиковать дайджесты и выжимки.
+                </p>
+            </div>
+            <div class="bullet-block">
+                <div class="bullet-title">Низкая себестоимость разработки на старте</div>
+                <p>
+                    Вся архитектура и основной код создаются одним разработчиком. Это даёт крайне низкие капитальные затраты
+                    на этапе MVP и повышает потенциальную рентабельность при выходе на стабильную подписочную модель.
+                </p>
+            </div>
+        </div>
+
+        <div class="two-col-side cards-col">
+            <div class="info-card">
+                <div class="info-card-tag">Глава 3</div>
+                <div class="info-card-title">Стратегические плюсы</div>
+                <p class="info-card-text">
+                    AuraCast строится как единый рабочий стол стримера: эфир, доход, аудитория и AI в одном интерфейсе.
+                </p>
+                <ul class="info-card-list">
+                    <li>единая точка входа вместо 5–7 сервисов;</li>
+                    <li>AI — часть ядра, а не дополнение;</li>
+                    <li>глубокая OBS-интеграция, а не замена OBS.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 4. ПОЧЕМУ ПРОЕКТ УЖЕ УНИКАЛЕН -->
+<section class="section">
+    <h2 class="section-title">4. Почему AuraCast уже уникален</h2>
+
+    <div class="two-col">
+        <div class="two-col-main narrow">
+            <p>
+                Сегодня стримеру для комфортной работы требуется одновременно:
+            </p>
+            <ul>
+                <li>программа для захвата и трансляции (OBS или аналог),</li>
+                <li>панель донатов и уведомлений,</li>
+                <li>отдельные панели для автопостинга,</li>
+                <li>чат-боты и AI-сервисы,</li>
+                <li>сервисы аналитики и отслеживания доходов.</li>
+            </ul>
+            <p>
+                На рынке нет готового массового решения, которое бы одновременно:
+            </p>
+            <ul>
+                <li>управляло OBS и сценами,</li>
+                <li>содержало встроенный AI-центр,</li>
+                <li>имело модуль монетизации и донатов,</li>
+                <li>включало автопостинг по основным соцсетям,</li>
+                <li>предоставляло аналитику в одном интерфейсе.</li>
+            </ul>
+            <p>
+                AuraCast строится именно как такое решение: одна программа, в которой стример проводит
+                большую часть времени перед эфиром, во время эфира и после него.
+            </p>
+        </div>
+
+        <div class="two-col-side cards-col">
+            <div class="info-card">
+                <div class="info-card-tag">Глава 4</div>
+                <div class="info-card-title">Уникальность</div>
+                <p class="info-card-text">
+                    Решается конкретная боль: один рабочий инструмент вместо конструкторов из OBS, донатов, ботов и панелей.
+                </p>
+                <ul class="info-card-list">
+                    <li>управление OBS из AuraCast;</li>
+                    <li>монетизация и аналитика внутри продукта;</li>
+                    <li>AI и автопостинг встроены, а не “прикручены”.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 5. ИНВЕСТИЦИОННАЯ МОДЕЛЬ -->
+<section class="section">
+    <h2 class="section-title">5. Инвестиционная модель AuraCast</h2>
+
+    <div class="two-col">
+        <div class="two-col-main narrow">
+
+            <div class="investment-level">
+                <div class="investment-name">5.1. Community Support (поддержка проекта от обычных пользователей)</div>
+                <p>
+                    Поддержка в формате донатов/взносов от людей, которым нравится идея AuraCast.
+                    Суммы могут быть любыми; для удобства могут быть предложены уровни:
+                </p>
+                <ul>
+                    <li><b>Early Supporter</b> — символический вклад, благодарность и доступ к новостям разработки;</li>
+                    <li><b>Beta Access</b> — доступ к закрытой бете и тестовым сборкам;</li>
+                    <li><b>Founder's Friend</b> — пожизненный PRO-статус, имя в титрах, особый бейдж внутри приложения.</li>
+                </ul>
+                <p class="investment-note">
+                    Community Support не связан с долями в компании и служит способом участия и поддержки идеи.
+                </p>
+            </div>
+
+            <div class="investment-level">
+                <div class="investment-name">5.2. Pre-Seed Investment (примерно 6 000 – 12 000 €)</div>
+                <p>
+                    Небольшой pre-seed раунд, целью которого является предоставление основателю 3–4 месяцев полного
+                    рабочего времени над AuraCast без необходимости совмещать проект с основной работой.
+                </p>
+                <p>
+                    <b>Предполагаемые условия:</b> доля порядка 1–3% в проекте. Средства идут в первую очередь на
+                    “runway” основателя — то есть на оплату его времени, необходимого для вывода MVP.
+                </p>
+            </div>
+
+            <div class="investment-level">
+                <div class="investment-name">5.3. Strategic Investment (от ~50 000 € и выше)</div>
+                <p>
+                    Крупная инвестиция, при которой формируется команда и запускается активное продвижение.
+                    Здесь возможно обсуждение более крупной доли (до ~30–40%) или гибкой модели revenue-share.
+                </p>
+                <p>
+                    Средства идут на:
+                </p>
+                <ul>
+                    <li>наём backend-разработчиков, специалистов по интеграциям и AI,</li>
+                    <li>UI/UX-поддержку и тестирование,</li>
+                    <li>маркетинг и продвижение среди стримеров,</li>
+                    <li>юридическое оформление и инфраструктуру.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="two-col-side cards-col">
+            <div class="info-card">
+                <div class="info-card-tag">Глава 5</div>
+                <div class="info-card-title">Инвестиционная рамка</div>
+                <p class="info-card-metric">
+                    Pre-seed: 6–12k € → runway для одного разработчика. Strategic: от 50k € → команда и масштабирование.
+                </p>
+                <p class="info-card-text">
+                    Модель гибкая: от символической поддержки комьюнити до стратегического входа с долей или revenue-share.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 6. ФИНАНСОВАЯ МОДЕЛЬ И ПРОГНОЗ -->
+<section class="section">
+    <h2 class="section-title">6. Базовая финансовая модель и прогноз</h2>
+
+    <div class="two-col">
+        <div class="two-col-main">
+            <p>
+                Финансовая модель AuraCast строится вокруг подписки (PRO-доступ) и, при необходимости,
+                дополнительных модулей (например, расширенные AI-функции).
+            </p>
+            <p>
+                При ориентировочной цене PRO-подписки в диапазоне 8–15 € в месяц среднесрочный сценарий может выглядеть так:
+            </p>
+            <ul>
+                <li>500 активных PRO-пользователей → 4 000 – 7 500 € в месяц выручки;</li>
+                <li>2 000 PRO-пользователей → 16 000 – 30 000 € в месяц;</li>
+                <li>5 000+ PRO-пользователей → 40 000 – 75 000 € в месяц и выше.</li>
+            </ul>
+            <p>
+                Даже при консервативном сценарии, когда из десятков тысяч потенциальных пользователей платной
+                версией пользуется лишь малая доля, проект выходит на устойчивую ежемесячную выручку.
+            </p>
+            <p>
+                Дополнительно могут быть монетизированы:
+            </p>
+            <ul>
+                <li>партнёрские интеграции с донатными сервисами и платформами,</li>
+                <li>дополнительные AI-квоты,</li>
+                <li>white-label решения для студий/агентств.</li>
+            </ul>
+        </div>
+        <div class="two-col-side cards-col">
+            <div class="info-card">
+                <div class="info-card-tag">Глава 6</div>
+                <div class="info-card-title">Сценарии выручки</div>
+                <p class="info-card-metric">
+                    500 / 2 000 / 5 000 PRO-подписок → от нескольких тысяч до десятков тысяч € выручки в месяц.
+                </p>
+                <p class="info-card-text">
+                    Подписка остаётся ядром модели, дополнительные направления — интеграции, AI-квоты, white-label.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 7. РАСХОДЫ И ЭТАПЫ -->
+<section class="section">
+    <h2 class="section-title">7. Структура расходов и этапы использования инвестиций</h2>
+
+    <div class="two-col">
+        <div class="two-col-main narrow">
+            <p>
+                Расходы зависят от размера раунда. В упрощённом виде при стратегической инвестиции их можно разделить так:
+            </p>
+            <ul>
+                <li><b>Команда разработки — ~40%</b>: основатель, backend, интеграции, AI, тестирование;</li>
+                <li><b>Маркетинг и PR — ~25%</b>: работа с стримерами, реклама, площадки, Creator-программа;</li>
+                <li><b>Инфраструктура — ~15%</b>: серверы, CDN, лицензии, инструменты;</li>
+                <li><b>Юридические и админ-расходы — ~10%</b>: регистрация, договоры, консалтинг;</li>
+                <li><b>Резерв — ~10%</b>: непредвиденные затраты и манёвренность бюджета.</li>
+            </ul>
+            <p>
+                Для небольшого pre-seed раунда (6–12k €) основной акцент делается на покрытие времени основателя —
+                это даёт возможность полностью посвятить себя разработке AuraCast и вывести MVP в разумные сроки.
+            </p>
+        </div>
+
+        <div class="two-col-side cards-col">
+            <div class="info-card">
+                <div class="info-card-tag">Глава 7</div>
+                <div class="info-card-title">Структура расходов</div>
+                <p class="info-card-text">
+                    Деньги идут не в “абстрактный R&amp;D”, а в конкретные блоки — код, интеграции, маркетинг и инфраструктуру.
+                </p>
+                <ul class="info-card-list">
+                    <li>разработка и интеграции — приоритет №1;</li>
+                    <li>маркетинг — точечный, через стримеров;</li>
+                    <li>резерв — контролируемый, без распыления.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 8. ROADMAP -->
+<section class="section">
+    <h2 class="section-title">8. Дорожная карта развития</h2>
+
+    <div class="two-col">
+        <div class="two-col-main narrow">
+            <h3>8.1. Техническая дорожная карта</h3>
+            <ul>
+                <li>Завершение модуля Stream и интеграций с OBS;</li>
+                <li>Финализация AI-центра и базовых AI-сценариев (посты, описания, подсказки);</li>
+                <li>Доработка Autoposting (Telegram, VK, Discord, X, TikTok в разработке);</li>
+                <li>Усиление модуля Monetization и аналитики;</li>
+                <li>Выпуск стабильного MVP для закрытого круга стримеров;</li>
+                <li>Переход к версии 1.0 после обратной связи с реальными пользователями.</li>
+            </ul>
+
+            <h3>8.2. Выход на рынок</h3>
+            <ul>
+                <li>Закрытая альфа для ограниченного числа стримеров;</li>
+                <li>Расширение до закрытой беты и Creator-программы;</li>
+                <li>Публичный запуск и позиционирование AuraCast как “AI-центр стримера”;</li>
+                <li>Выход на международные площадки, участие в профильных сообществах и маркетинговых активностях;</li>
+                <li>Подготовка к следующему инвестиционному раунду при достижении заданных метрик по выручке и росту.</li>
+            </ul>
+        </div>
+
+        <div class="two-col-side cards-col">
+            <div class="info-card">
+                <div class="info-card-tag">Глава 8</div>
+                <div class="info-card-title">Roadmap</div>
+                <p class="info-card-text">
+                    Фокус: сначала рабочий продукт для реальных стримеров, затем масштабирование и новые раунды.
+                </p>
+                <ul class="info-card-list">
+                    <li>MVP и закрытая альфа;</li>
+                    <li>публичный запуск как AI-центра стримера;</li>
+                    <li>рост метрик → следующий раунд.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 9. ОБ ОСНОВАТЕЛЕ -->
+<section class="section">
+    <h2 class="section-title">9. Об основателе</h2>
+
+    <div class="two-col">
+        <div class="two-col-main narrow">
+            <p>
+                AuraCast создаётся одним разработчиком, который совмещает роли архитектора, программиста и дизайнера интерфейсов.
+                В основе проекта — практический опыт работы с OBS, стримерскими инструментами и понимание того,
+                как выглядит “рабочее место стримера” в реальности.
+            </p>
+            <p>
+                Основатель проекта выстраивает AuraCast как рабочий инструмент, а не концепт:
+                с жёстким вниманием к деталям интерфейса, продуманной структурой модулей и фокусом на том, чтобы
+                стримеру не приходилось думать о технических нюансах — только о контенте и аудитории.
+            </p>
+            <p>
+                Личная мотивация прозрачна: заменить внешнюю работу и подработки полномасштабной разработкой AuraCast,
+                чтобы проект быстрее вышел на рынок. Для этого и нужна инвестиционная поддержка — прежде всего, время и ресурс
+                на ускоренное развитие.
+            </p>
+        </div>
+
+        <div class="two-col-side cards-col">
+            <div class="info-card">
+                <div class="info-card-tag">Глава 9</div>
+                <div class="info-card-title">Роль основателя</div>
+                <p class="info-card-text">
+                    Один человек держит в руках архитектуру, код и дизайн. Это снижает издержки и ускоряет принятие решений.
+                </p>
+                <ul class="info-card-list">
+                    <li>full-stack разработка и дизайн;</li>
+                    <li>личная вовлечённость в продукт;</li>
+                    <li>мотивация: вывести AuraCast в отдельный бизнес, а не в хобби.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 10. ОСНОВНОЙ САЙТ AURACAST -->
+<section class="section">
+    <h2 class="section-title">10. Основной сайт и демонстрация интерфейса</h2>
+    <div class="narrow">
+        <p>
+            Этот инвест-документ описывает концепцию, рынок и финансовую сторону AuraCast.
+            Подробное знакомство с интерфейсом и модулями проекта доступно на основном лендинге:
+            там представлены реальные скриншоты приложения, визуальная структура модулей и ключевые сценарии использования.
+        </p>
+
+        <a class="link-card" href="https://auracast2511-alt.github.io/auracast-landing/" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24">
+                <path d="M4 5H20V19H4V5ZM6 7V17H18V7H6Z"/>
+            </svg>
+            <div>
+                <div class="link-card-label">Сайт проекта AuraCast</div>
+                <div class="link-card-sub">Подробное описание модулей и реальные скриншоты приложения</div>
+            </div>
+        </a>
+    </div>
+</section>
+
+<!-- 11. КОНТАКТЫ -->
+<section class="section">
+    <h2 class="section-title">11. Контакты для связи</h2>
+    <p class="narrow">
+        По вопросам инвестиций, сотрудничества и тестирования проекта AuraCast можно связаться по следующим каналам:
+    </p>
+
+    <div class="contact-list">
+        <!-- Email -->
+        <a class="contact-item" href="mailto:auracast2511@gmail.com">
+            <svg viewBox="0 0 24 24">
+                <path d="M20 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 
+                22 18V6C22 4.9 21.1 4 20 4ZM20 8L12 13L4 8V6L12 11L20 6V8Z"/>
+            </svg>
+            <span>Почта</span>
+        </a>
+
+        <!-- Telegram -->
+        <a class="contact-item" href="https://t.me/AuraCastProject" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24">
+                <path d="M9.04 15.57L7.63 13.13L4.33 12.1C3.71 11.9 3.7 11.46 4.47 11.15L17.12 6.03
+                C17.65 5.82 18.14 6.16 17.96 6.96L15.27 18.57C15.12 19.22 14.72 19.38 14.16 19.07
+                L11.11 16.84L9.47 18.4C9.33 18.54 9.18 18.65 8.92 18.65L9.04 15.57Z"/>
+            </svg>
+            <span>Telegram-сообщество</span>
+        </a>
+    </div>
+</section>
+
+<div class="footer">
+    © AuraCast, 2025. Инвестиционная информационная страница проекта.
+</div>
+
+</body>
+</html>
